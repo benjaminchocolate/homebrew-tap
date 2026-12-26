@@ -7,6 +7,14 @@ cask "motu-m-series-updater" do
   desc "Firmware updater for M2, M4 and M6"
   homepage "https://motu.com/en-us/download/product/408/"
 
+  livecheck do
+    url :homepage
+    regex(%r{>\s*Mac\s*v?(\d+(?:\.\d+)+)\s*<.*?/download/(\d+)}im)
+    strategy :page_match do |page, regex|
+      page.scan(regex).map { |match| "#{match[0]},#{match[1]}" }
+    end
+  end
+
   depends_on :macos
 
   app "MOTU M-Series Updater (February 2026).app", target: "MOTU M-Series Updater.app"
